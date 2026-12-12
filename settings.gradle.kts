@@ -14,3 +14,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "Bank"
 include(":app")
+include(":pomodoro")
