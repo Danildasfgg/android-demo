@@ -82,7 +82,7 @@ fun ConnectScreen(vm: BankViewModel, nav: NavController) {
     }
     val paired = remember(permGranted) {
         if (permGranted) {
-            runCatching { adapter?.bondedDevices?.toList() }.getOrDefault(emptyList())
+            runCatching { adapter?.bondedDevices?.toList() }.getOrNull().orEmpty()
         } else {
             emptyList()
         }

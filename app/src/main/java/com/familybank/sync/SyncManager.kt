@@ -102,7 +102,7 @@ class SyncManager(
     fun start() {
         scope.launch(Dispatchers.IO) { tcpServerLoop() }
         scope.launch(Dispatchers.IO) { btAcceptLoop() }
-        scope.launch(Dispatchers.IO) { discoveryResponder() }
+        scope.launch(Dispatchers.IO) { Discovery.responder(prefs) }
     }
 
     private suspend fun tcpServerLoop() {
@@ -129,7 +129,11 @@ class SyncManager(
     private suspend fun btAcceptLoop() {
         while (scope.isActive) {
             try {
-                val adapter = btAdapter() ?: run { delay(5000); continue }
+                val adapter = btAdapter()
+                if (adapter == null) {
+                    delay(5000)
+                    continue
+                }
                 val server = adapter.listenUsingRfcommWithServiceRecord(BT_NAME, BT_UUID)
                 while (scope.isActive) {
                     val socket = server.accept()
@@ -244,10 +248,12 @@ class SyncManager(
     }
 
     fun disconnect() {
-        linkMutex.withLock {
-            link?.close()
-            link = null
-            _peer.value = null
+        scope.launch {
+            linkMutex.withLock {
+                link?.close()
+                link = null
+                _peer.value = null
+            }
         }
     }
 }

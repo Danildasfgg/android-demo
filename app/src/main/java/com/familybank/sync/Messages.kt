@@ -34,7 +34,12 @@ sealed class Msg {
 
     @Serializable
     @SerialName("payresp")
-    data class PayResp(val id: String, val refId: String, val accepted: Boolean) : Msg()
+    data class PayResp(
+        val id: String,
+        val fromPhone: String,
+        val refId: String,
+        val accepted: Boolean
+    ) : Msg()
 
     @Serializable
     @SerialName("ack")

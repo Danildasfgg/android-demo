@@ -143,7 +143,7 @@ class BankRepo(private val dao: BankDao, private val prefs: Prefs) {
                 UUID.randomUUID().toString(), req.phone,
                 msgJson.encodeToString(
                     Msg.serializer(),
-                    Msg.PayResp(UUID.randomUUID().toString(), req.id, accept)
+                    Msg.PayResp(UUID.randomUUID().toString(), me(), req.id, accept)
                 ),
                 UUID.randomUUID().toString(), now()
             )
