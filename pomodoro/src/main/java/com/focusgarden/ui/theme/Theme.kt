@@ -20,7 +20,7 @@ data class PaletteDef(
     val dark: ColorScheme,
 )
 
-private fun h(hue: Float, s: Float, l: Float) = Color.hsl(hue, s, l)
+private fun h(hue: Float, s: Float, l: Float) = Color.hsl(((hue % 360f) + 360f) % 360f, s, l)
 
 fun schemeForHue(hue: Float, dark: Boolean): ColorScheme =
     if (dark) darkColorScheme(
