@@ -76,7 +76,8 @@ class GardenViewModel(app: Application) : AndroidViewModel(app) {
         return if (p.timerRunning) {
             TimerState(phase, true, p.timerStartedAt, remainingMsFor(p, phase, p.timerStartedAt), p.timerRound)
         } else {
-            TimerState(phase, false, 0, p.timerRemainingMs, p.timerRound)
+            val remaining = if (p.timerRemainingMs > 0) p.timerRemainingMs else durationFor(p, phase)
+            TimerState(phase, false, 0, remaining, p.timerRound)
         }
     }
 
